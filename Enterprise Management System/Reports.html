@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reports Module</title>
+
+<!-- Bootstrap CSS -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+body{
+
+    background:#f4f6f9;
+    font-family:'Segoe UI',sans-serif;
+
+}
+
+.navbar{
+
+    background:#65bbe9;
+
+}
+
+.navbar-brand{
+
+    color:white !important;
+    font-size:25px;
+    font-weight:bold;
+
+}
+
+.nav-link{
+
+    color:white !important;
+
+}
+
+.page-header{
+
+    background:white;
+    padding:25px;
+    margin-top:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+}
+
+.card{
+
+    border:none;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+}
+
+.card-header{
+
+    background:#62d4f7;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+
+}
+
+.stat-card{
+
+    transition:.3s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.btn{
+
+    border-radius:25px;
+
+}
+
+table{
+
+    background:white;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg">
+
+<div class="container">
+
+<a class="navbar-brand" href="Dashboard.html">
+
+<i class="bi bi-buildings-fill"></i>
+
+EnterpriseMS
+
+</a>
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+
+<a class="nav-link" href="Dashboard.html">
+
+<i class="bi bi-house-door-fill"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<!-- Header -->
+
+<div class="page-header">
+
+<h2>
+
+<i class="bi bi-bar-chart-fill text-primary"></i>
+
+Reports & Analytics
+
+</h2>
+
+<nav>
+
+<ol class="breadcrumb">
+
+<li class="breadcrumb-item">
+
+<a href="Dashboard.html">
+
+Dashboard
+
+</a>
+
+</li>
+
+<li class="breadcrumb-item active">
+
+Reports Module
+
+</li>
+
+</ol>
+
+</nav>
+
+<p class="text-muted">
+
+Generate and monitor business reports to analyze organizational performance.
+
+</p>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="row mt-4 g-4">
+
+<div class="col-md-3">
+
+<div class="card stat-card text-center">
+
+<div class="card-body">
+
+<i class="bi bi-people-fill fs-1 text-primary"></i>
+
+<h3 class="mt-2">150</h3>
+
+<p>Total Employees</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card stat-card text-center">
+
+<div class="card-body">
+
+<i class="bi bi-person-lines-fill fs-1 text-success"></i>
+
+<h3 class="mt-2">320</h3>
+
+<p>Total Customers</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card stat-card text-center">
+
+<div class="card-body">
+
+<i class="bi bi-truck fs-1 text-warning"></i>
+
+<h3 class="mt-2">45</h3>
+
+<p>Total Suppliers</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card stat-card text-center">
+
+<div class="card-body">
+
+<i class="bi bi-box-seam-fill fs-1 text-danger"></i>
+
+<h3 class="mt-2">1200</h3>
+
+<p>Total Products</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+</div>
+
+<!-- Report Table -->
+
+<div class="card mt-4 mb-5">
+
+<div class="card-header">
+
+Generated Reports
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover text-center mb-0">
+
+<thead class="table-primary">
+
+<tr>
+
+<th>Report ID</th>
+
+<th>Report Name</th>
+
+<th>Generated Date</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody id="reportTable">
+
+<tr>
+
+<td>REP001</td>
+
+<td>Employee Report</td>
+
+<td id="date1"></td>
+
+<td><span class="badge bg-success">Completed</span></td>
+
+</tr>
+
+<tr>
+
+<td>REP002</td>
+
+<td>Customer Report</td>
+
+<td id="date2"></td>
+
+<td><span class="badge bg-success">Completed</span></td>
+
+</tr>
+
+<tr>
+
+<td>REP003</td>
+
+<td>Supplier Report</td>
+
+<td id="date3"></td>
+
+<td><span class="badge bg-success">Completed</span></td>
+
+</tr>
+
+<tr>
+
+<td>REP004</td>
+
+<td>Product Report</td>
+
+<td id="date4"></td>
+
+<td><span class="badge bg-success">Completed</span></td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+<!-- ================= FOOTER ================= -->
+
+<footer class="bg-dark text-white text-center py-3">
+
+    <p class="mb-0">
+
+        © 2026 Enterprise Management System | Reports Module
+
+    </p>
+
+</footer>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// ================= CURRENT DATE =================
+
+let today = new Date();
+
+let currentDate = today.toLocaleDateString();
+
+document.getElementById("date1").innerHTML = currentDate;
+document.getElementById("date2").innerHTML = currentDate;
+document.getElementById("date3").innerHTML = currentDate;
+document.getElementById("date4").innerHTML = currentDate;
+
+
+
+
+
+// ================= AUTO UPDATE TIME =================
+
+function updateClock(){
+
+    let now = new Date();
+
+    let time = now.toLocaleTimeString();
+
+    document.getElementById("currentTime").innerHTML = time;
+
+}
+
+setInterval(updateClock,1000);
+
+</script>
+
+<!-- Live Time -->
+
+<div class="container mb-4">
+
+<div class="card">
+
+<div class="card-body text-center">
+
+<h5>
+
+Current System Time
+
+</h5>
+
+<h3 id="currentTime" class="text-primary"></h3>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

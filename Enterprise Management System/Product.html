@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Product Management</title>
+
+<!-- Bootstrap CSS -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#f4f6f9;
+font-family:'Segoe UI',sans-serif;
+}
+
+.navbar{
+background:#f43838;
+}
+
+.navbar-brand{
+color:white !important;
+font-size:25px;
+font-weight:bold;
+}
+
+.nav-link{
+color:white !important;
+}
+
+.page-header{
+background:white;
+padding:25px;
+margin-top:30px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card{
+border:none;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card-header{
+background:#ff3e3e;
+color:white;
+font-size:20px;
+font-weight:bold;
+}
+
+label{
+font-weight:600;
+}
+
+.btn{
+border-radius:25px;
+}
+
+table{
+background:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg">
+
+<div class="container">
+
+<a class="navbar-brand" href="Dashboard.html">
+
+<i class="bi bi-buildings-fill"></i>
+
+EnterpriseMS
+
+</a>
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+
+<a class="nav-link" href="Dashboard.html">
+
+<i class="bi bi-house-door-fill"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<!-- Header -->
+
+<div class="page-header">
+
+<h2>
+
+<i class="bi bi-box-seam-fill text-primary"></i>
+
+Product Management
+
+</h2>
+
+<nav>
+
+<ol class="breadcrumb">
+
+<li class="breadcrumb-item">
+
+<a href="Dashboard.html">
+
+Dashboard
+
+</a>
+
+</li>
+
+<li class="breadcrumb-item active">
+
+Product Module
+
+</li>
+
+</ol>
+
+</nav>
+
+<p class="text-muted">
+
+Manage products, categories, prices and stock information.
+
+</p>
+
+</div>
+
+<!-- Product Form -->
+
+<div class="card mt-4">
+
+<div class="card-header">
+
+Product Information
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label>Product ID</label>
+
+<input type="number"
+id="proId"
+class="form-control">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Product Name</label>
+
+<input type="search"
+id="proName"
+class="form-control">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Category</label>
+
+<select id="category"
+class="form-select">
+
+<option>Select Category</option>
+
+<option>Electronics</option>
+
+<option>Furniture</option>
+
+<option>Clothing</option>
+
+<option>Stationery</option>
+
+<option>Food</option>
+
+</select>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Brand</label>
+
+<input type="search"
+id="brand"
+class="form-control">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Price</label>
+
+<input type="number"
+id="price"
+class="form-control">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Quantity</label>
+
+<input type="number"
+id="quantity"
+class="form-control">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Supplier</label>
+
+<input type="search"
+id="supplier"
+class="form-control">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Stock Status</label>
+
+<select id="stock"
+class="form-select">
+
+<option>In Stock</option>
+
+<option>Low Stock</option>
+
+<option>Out of Stock</option>
+
+</select>
+
+</div>
+
+</div>
+
+<!-- Buttons -->
+
+<div class="text-center mt-4">
+
+<button class="btn btn-success px-4"
+onclick="addProduct()">
+
+<i class="bi bi-plus-circle-fill"></i>
+
+Add Product
+
+</button>
+
+<button class="btn btn-primary px-4"
+onclick="updateProduct()">
+
+<i class="bi bi-pencil-square"></i>
+
+Update
+
+</button>
+
+<button class="btn btn-danger px-4"
+onclick="deleteProduct()">
+
+<i class="bi bi-trash-fill"></i>
+
+Delete
+
+</button>
+
+<button class="btn btn-warning px-4"
+onclick="clearForm()">
+
+<i class="bi bi-arrow-clockwise"></i>
+
+Clear
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Search -->
+
+<div class="card mt-4">
+
+<div class="card-header">
+
+Search Product
+
+</div>
+
+<div class="card-body">
+
+<input
+type="search"
+id="searchBox"
+class="form-control"
+placeholder="Search Product by Name..."
+onkeyup="searchProduct()">
+
+</div>
+
+</div>
+
+<!-- Product Table -->
+
+<div class="card mt-4 mb-5">
+
+<div class="card-header">
+
+Product Records
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover text-center mb-0">
+
+<thead class="table-primary">
+
+<tr>
+
+<th>Product ID</th>
+
+<th>Product Name</th>
+
+<th>Category</th>
+
+<th>Brand</th>
+
+<th>Price</th>
+
+<th>Quantity</th>
+
+<th>Supplier</th>
+
+<th>Stock</th>
+
+</tr>
+
+</thead>
+
+<tbody id="productTable">
+
+<!-- Product Records -->
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+<!-- ================= FOOTER ================= -->
+
+<footer class="bg-dark text-white text-center py-3">
+
+    <p class="mb-0">
+
+        © 2026 Enterprise Management System | Product Module
+
+    </p>
+
+</footer>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+let selectedRow = null;
+
+// ================= ADD PRODUCT =================
+
+function addProduct(){
+
+    let id=document.getElementById("proId").value;
+    let name=document.getElementById("proName").value;
+    let category=document.getElementById("category").value;
+    let brand=document.getElementById("brand").value;
+    let price=document.getElementById("price").value;
+    let quantity=document.getElementById("quantity").value;
+    let supplier=document.getElementById("supplier").value;
+    let stock=document.getElementById("stock").value;
+
+    if(id=="" || name=="" || category=="Select Category"){
+
+        alert("Please fill all required fields.");
+        return;
+
+    }
+
+    let table=document.getElementById("productTable");
+
+    let row=table.insertRow();
+
+    row.insertCell(0).innerHTML=id;
+    row.insertCell(1).innerHTML=name;
+    row.insertCell(2).innerHTML=category;
+    row.insertCell(3).innerHTML=brand;
+    row.insertCell(4).innerHTML=price;
+    row.insertCell(5).innerHTML=quantity;
+    row.insertCell(6).innerHTML=supplier;
+    row.insertCell(7).innerHTML=stock;
+
+    row.onclick=function(){
+
+        selectedRow=this;
+
+        document.getElementById("proId").value=this.cells[0].innerHTML;
+        document.getElementById("proName").value=this.cells[1].innerHTML;
+        document.getElementById("category").value=this.cells[2].innerHTML;
+        document.getElementById("brand").value=this.cells[3].innerHTML;
+        document.getElementById("price").value=this.cells[4].innerHTML;
+        document.getElementById("quantity").value=this.cells[5].innerHTML;
+        document.getElementById("supplier").value=this.cells[6].innerHTML;
+        document.getElementById("stock").value=this.cells[7].innerHTML;
+
+    }
+
+    alert("Product Added Successfully!");
+
+    clearForm();
+
+}
+
+// ================= UPDATE PRODUCT =================
+
+function updateProduct(){
+
+    if(selectedRow==null){
+
+        alert("Please select a product from the table.");
+
+        return;
+
+    }
+
+    selectedRow.cells[0].innerHTML=document.getElementById("proId").value;
+    selectedRow.cells[1].innerHTML=document.getElementById("proName").value;
+    selectedRow.cells[2].innerHTML=document.getElementById("category").value;
+    selectedRow.cells[3].innerHTML=document.getElementById("brand").value;
+    selectedRow.cells[4].innerHTML=document.getElementById("price").value;
+    selectedRow.cells[5].innerHTML=document.getElementById("quantity").value;
+    selectedRow.cells[6].innerHTML=document.getElementById("supplier").value;
+    selectedRow.cells[7].innerHTML=document.getElementById("stock").value;
+
+    alert("Product Updated Successfully!");
+
+    clearForm();
+
+}
+
+// ================= DELETE PRODUCT =================
+
+function deleteProduct(){
+
+    if(selectedRow==null){
+
+        alert("Please select a product first.");
+
+        return;
+
+    }
+
+    selectedRow.remove();
+
+    selectedRow=null;
+
+    alert("Product Deleted Successfully!");
+
+    clearForm();
+
+}
+
+// ================= CLEAR FORM =================
+
+function clearForm(){
+
+    document.getElementById("proId").value="";
+    document.getElementById("proName").value="";
+    document.getElementById("category").selectedIndex=0;
+    document.getElementById("brand").value="";
+    document.getElementById("price").value="";
+    document.getElementById("quantity").value="";
+    document.getElementById("supplier").value="";
+    document.getElementById("stock").selectedIndex=0;
+
+}
+
+// ================= SEARCH PRODUCT =================
+
+function searchProduct(){
+
+    let filter=document.getElementById("searchBox").value.toUpperCase();
+
+    let table=document.getElementById("productTable");
+
+    let tr=table.getElementsByTagName("tr");
+
+    for(let i=0;i<tr.length;i++){
+
+        let td=tr[i].getElementsByTagName("td")[1];
+
+        if(td){
+
+            let txt=td.innerHTML;
+
+            if(txt.toUpperCase().indexOf(filter)>-1){
+
+                tr[i].style.display="";
+
+            }
+
+            else{
+
+                tr[i].style.display="none";
+
+            }
+
+        }
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

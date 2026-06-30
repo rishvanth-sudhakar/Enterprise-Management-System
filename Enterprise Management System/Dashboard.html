@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    
+
+<title>Enterprise Management System | Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+}
+
+.top-bar{
+
+    background:#312e81;
+    color:white;
+    padding:10px 40px;
+    font-size:15px;
+
+}
+
+.top-bar i{
+
+    color:#ffd43b;
+    margin-right:6px;
+
+}
+
+.top-bar span{
+
+    margin-right:30px;
+
+}
+
+
+.navbar{
+
+    background:white !important;
+    box-shadow:0 5px 18px rgba(0,0,0,.1);
+
+}
+
+.navbar-brand{
+
+    font-size:25px;
+    font-weight:bold;
+    color:#4f46e5 !important;
+
+}
+
+.nav-link{
+
+    color:#555 !important;
+    margin-right:12px;
+    transition:.3s;
+
+}
+
+.nav-link:hover{
+
+    color:#4f46e5 !important;
+
+}
+
+.carousel-item{
+
+    height:520px;
+
+}
+
+.carousel-item img{
+
+    height:100%;
+    object-fit:cover;
+    filter:brightness(45%);
+
+}
+
+.carousel-caption{
+
+    bottom:150px;
+
+}
+
+.carousel-caption h1{
+
+    font-size:52px;
+    font-weight:bold;
+
+}
+
+.carousel-caption p{
+
+    font-size:20px;
+
+}
+
+.carousel-caption .btn{
+
+    margin-top:15px;
+    padding:12px 35px;
+    border-radius:30px;
+
+}
+
+.welcome{
+
+    margin-top:-60px;
+    position:relative;
+    z-index:5;
+
+}
+
+.welcome .card{
+
+    border:none;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+.welcome h2{
+
+    color:#4f46e5;
+    font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="top-bar d-flex justify-content-between align-items-center flex-wrap">
+
+<div>
+
+<span>
+
+<i class="bi bi-envelope-fill"></i>
+
+support@enterprise.com
+
+</span>
+
+<span>
+
+<i class="bi bi-telephone-fill"></i>
+
++91 9876543210
+
+</span>
+
+</div>
+
+<div>
+
+<span id="date"></span>
+
+<span id="clock"></span>
+
+</div>
+
+</div>
+
+
+<nav class="navbar navbar-expand-lg sticky-top">
+
+<div class="container">
+
+<a class="navbar-brand" href="#">
+
+<i class="bi bi-buildings-fill"></i>
+
+EnterpriseMS
+
+</a>
+
+<button
+class="navbar-toggler"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav mx-auto">
+
+<li class="nav-item">
+
+<a class="nav-link active" href="#">
+
+<i class="bi bi-house-door-fill"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#modules">
+
+Modules
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#about">
+
+About
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#reports">
+
+Reports
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#contact">
+
+Contact
+
+</a>
+
+</li>
+
+</ul>
+
+<div class="dropdown">
+
+<button
+
+class="btn btn-outline-primary dropdown-toggle"
+
+data-bs-toggle="dropdown">
+
+<i class="bi bi-person-circle"></i>
+
+Administrator
+
+</button>
+
+<ul class="dropdown-menu">
+
+<li><a class="dropdown-item" href="#">Profile</a></li>
+
+<li><a class="dropdown-item" href="#">Settings</a></li>
+
+<li><hr class="dropdown-divider"></li>
+
+<li><a class="dropdown-item text-danger" href="Login.html">Logout</a></li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+<div id="carouselExample" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+<div class="carousel-indicators">
+
+<button data-bs-target="#carouselExample" data-bs-slide-to="0" class="active"></button>
+
+<button data-bs-target="#carouselExample" data-bs-slide-to="1"></button>
+
+<button data-bs-target="#carouselExample" data-bs-slide-to="2"></button>
+
+</div>
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+
+<img src="./img1.png" class="d-block w-100">
+
+<div class="carousel-caption">
+
+<h1>Enterprise Management System</h1>
+
+<p>
+
+Manage Employees, Customers, Products and Reports Efficiently
+
+</p>
+
+<a href="#modules" class="btn btn-primary">
+
+Explore Modules
+
+</a>
+
+</div>
+
+</div>
+
+<div class="carousel-item">
+
+<img src="./img2.png" class="d-block w-100">
+
+<div class="carousel-caption">
+
+<h1>Business Made Smarter</h1>
+
+<p>
+
+Track every operation with one centralized dashboard.
+
+</p>
+
+<a href="#about" class="btn btn-success">
+
+Learn More
+
+</a>
+
+</div>
+
+</div>
+
+<div class="carousel-item">
+
+<img src="./img4.png" class="d-block w-100">
+
+<div class="carousel-caption">
+
+<h1>Secure & Reliable Platform</h1>
+
+<p>
+
+Monitor reports, inventory and employee performance.
+
+</p>
+
+<a href="#reports" class="btn btn-warning">
+
+View Reports
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<button class="carousel-control-prev"
+data-bs-target="#carouselExample"
+data-bs-slide="prev">
+
+<span class="carousel-control-prev-icon"></span>
+
+</button>
+
+<button class="carousel-control-next"
+data-bs-target="#carouselExample"
+data-bs-slide="next">
+
+<span class="carousel-control-next-icon"></span>
+
+</button>
+
+</div>
+
+
+
+<div class="container welcome">
+
+<div class="card p-5">
+
+<h2>
+
+Welcome Back, Administrator 👋
+
+</h2>
+
+<p class="mt-3 text-secondary">
+
+Enterprise Management System is a centralized platform designed to simplify daily business operations. It enables organizations to efficiently manage employees, customers, suppliers, products, reports, and administrative settings from a single dashboard. Our goal is to improve productivity, ensure data security, and provide real-time insights for smarter decision-making.
+
+</p>
+
+</div>
+
+</div>
+
+ 
+
+<section id="modules" class="container my-5">
+
+<div class="text-center mb-5">
+
+<h2 class="fw-bold text-primary">
+
+System Modules
+
+</h2>
+
+<p class="text-muted">
+
+Access every department of your Enterprise Management System from one centralized dashboard.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card module-card h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-people-fill display-3 text-primary"></i>
+
+<h4 class="mt-3">
+
+Employee Module
+
+</h4>
+
+<p class="text-muted">
+
+Manage employee records, attendance, payroll, promotions and HR activities efficiently.
+
+</p>
+
+<button class="btn btn-primary w-100"
+
+onclick="openModule('Employee.html')">
+
+Open Module
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card module-card h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-person-vcard-fill display-3 text-success"></i>
+
+<h4 class="mt-3">
+
+Customer Module
+
+</h4>
+
+<p class="text-muted">
+
+Maintain customer information, purchase history and communication records.
+
+</p>
+
+<button class="btn btn-success w-100"
+
+onclick="openModule('Customer.html')">
+
+Open Module
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card module-card h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-truck display-3 text-warning"></i>
+
+<h4 class="mt-3">
+
+Supplier Module
+
+</h4>
+
+<p class="text-muted">
+
+Monitor supplier details, purchase orders and delivery schedules.
+
+</p>
+
+<button class="btn btn-warning w-100"
+
+onclick="openModule('Supplier.html')">
+
+Open Module
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card module-card h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-box-seam-fill display-3 text-danger"></i>
+
+<h4 class="mt-3">
+
+Product Module
+
+</h4>
+
+<p class="text-muted">
+
+Manage inventory, stock availability, pricing and product categories.
+
+</p>
+
+<button class="btn btn-danger w-100"
+
+onclick="openModule('Product.html')">
+
+Open Module
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card module-card h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-bar-chart-fill display-3 text-info"></i>
+
+<h4 class="mt-3">
+
+Reports Module
+
+</h4>
+
+<p class="text-muted">
+
+Generate attendance, payroll, inventory and business performance reports.
+
+</p>
+
+<button class="btn btn-info text-white w-100"
+
+onclick="openModule('Reports.html')">
+
+Open Module
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card module-card h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-gear-fill display-3 text-secondary"></i>
+
+<h4 class="mt-3">
+
+Settings Module
+
+</h4>
+
+<p class="text-muted">
+
+Configure application settings, profile management and system preferences.
+
+</p>
+
+<button class="btn btn-secondary w-100"
+
+onclick="openModule('Settings.html')">
+
+Open Module
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="container my-5">
+
+<div class="text-center mb-5">
+
+<h2 class="fw-bold text-primary">
+
+Business Statistics
+
+</h2>
+
+<p class="text-muted">
+
+Quick overview of your enterprise performance.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card shadow border-0 bg-primary text-white">
+
+<div class="card-body text-center">
+
+<i class="bi bi-people-fill display-4"></i>
+
+<h2 class="mt-3">
+
+150
+
+</h2>
+
+<h5>Total Employees</h5>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card shadow border-0 bg-success text-white">
+
+<div class="card-body text-center">
+
+<i class="bi bi-person-check-fill display-4"></i>
+
+<h2 class="mt-3">
+
+325
+
+</h2>
+
+<h5>Customers</h5>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card shadow border-0 bg-warning text-white">
+
+<div class="card-body text-center">
+
+<i class="bi bi-truck display-4"></i>
+
+<h2 class="mt-3">
+
+58
+
+</h2>
+
+<h5>Suppliers</h5>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card shadow border-0 bg-danger text-white">
+
+<div class="card-body text-center">
+
+<i class="bi bi-box-fill display-4"></i>
+
+<h2 class="mt-3">
+
+1200
+
+</h2>
+
+<h5>Products</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="container my-5">
+
+<div class="row">
+
+<div class="col-lg-8">
+
+<div class="card shadow border-0">
+
+<div class="card-header bg-primary text-white">
+
+<h4>
+
+<i class="bi bi-speedometer2"></i>
+
+Dashboard Summary
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+The Enterprise Management System provides an integrated environment that helps organizations efficiently manage employees, customers, suppliers, products, reports, and administrative activities. By centralizing business operations, the system improves productivity, enhances communication, minimizes manual work, and enables informed decision-making through accurate business insights.
+
+</p>
+
+<p>
+
+The dashboard acts as the control center of the organization, offering quick access to every module while presenting live business statistics and operational summaries.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card shadow border-0">
+
+<div class="card-header bg-success text-white">
+
+<h4>
+
+<i class="bi bi-lightning-fill"></i>
+
+Quick Actions
+
+</h4>
+
+</div>
+
+<div class="list-group list-group-flush">
+
+<a href="#" class="list-group-item">
+
+➕ Add Employee
+
+</a>
+
+<a href="#" class="list-group-item">
+
+📦 Add Product
+
+</a>
+
+<a href="#" class="list-group-item">
+
+👤 Register Customer
+
+</a>
+
+<a href="#" class="list-group-item">
+
+📊 Generate Report
+
+</a>
+
+<a href="#" class="list-group-item">
+
+⚙ System Settings
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+ 
+
+<section id="about" class="container py-5">
+
+<div class="text-center mb-5">
+
+<h2 class="fw-bold text-primary">
+About Enterprise Management System
+</h2>
+
+<p class="text-muted">
+Empowering organizations with smart, secure and centralized business management.
+</p>
+
+</div>
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<img src="./company logo.png"
+class="img-fluid rounded shadow">
+
+</div>
+
+<div class="col-lg-6">
+
+<p class="lead">
+
+The Enterprise Management System (EMS) is a comprehensive digital platform that enables organizations to efficiently manage their day-to-day operations through a centralized and secure environment. It integrates employee management, customer relationship management, supplier coordination, inventory management, reporting, and administrative controls into a single system.
+
+</p>
+
+<p>
+
+Organizations today require fast, reliable, and intelligent software solutions to improve operational efficiency. EMS minimizes manual paperwork, reduces processing time, increases transparency, and provides real-time insights that help management make informed business decisions.
+
+</p>
+
+<p>
+
+Whether managing hundreds of employees or thousands of products, Enterprise Management System provides flexibility, security, scalability, and ease of use for businesses of every size.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="container py-5">
+
+<div class="text-center mb-5">
+
+<h2 class="fw-bold text-primary">
+
+Why Choose Our System?
+
+</h2>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-shield-check display-3 text-success"></i>
+
+<h5 class="mt-3">
+
+Secure Platform
+
+</h5>
+
+<p>
+
+Advanced authentication and secure database management.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-speedometer2 display-3 text-primary"></i>
+
+<h5 class="mt-3">
+
+Fast Performance
+
+</h5>
+
+<p>
+
+Optimized workflows that improve business productivity.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-graph-up-arrow display-3 text-warning"></i>
+
+<h5 class="mt-3">
+
+Analytics
+
+</h5>
+
+<p>
+
+Generate meaningful reports and business insights instantly.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-cloud-check display-3 text-info"></i>
+
+<h5 class="mt-3">
+
+Reliable System
+
+</h5>
+
+<p>
+
+Designed for continuous performance and business growth.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section class="container py-5">
+
+<div class="row g-4">
+
+<div class="col-lg-6">
+
+<div class="card shadow border-0 h-100">
+
+<div class="card-header bg-primary text-white">
+
+<h4>
+
+🎯 Our Mission
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+To provide organizations with a secure, intelligent, and user-friendly management system that simplifies business operations, improves employee productivity, enhances customer satisfaction, and supports informed decision-making through accurate data management.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="card shadow border-0 h-100">
+
+<div class="card-header bg-success text-white">
+
+<h4>
+
+🚀 Our Vision
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+To become one of the leading enterprise management platforms by delivering innovative, scalable, and technology-driven solutions that empower businesses to achieve operational excellence and sustainable growth.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+
+
+
+<section class="container py-5">
+
+<div class="row text-center g-4">
+
+<div class="col-md-3">
+
+<h1 class="text-primary fw-bold">15+</h1>
+
+<p>Years Experience</p>
+
+</div>
+
+<div class="col-md-3">
+
+<h1 class="text-success fw-bold">500+</h1>
+
+<p>Projects Delivered</p>
+
+</div>
+
+<div class="col-md-3">
+
+<h1 class="text-danger fw-bold">1000+</h1>
+
+<p>Happy Clients</p>
+
+</div>
+
+<div class="col-md-3">
+
+<h1 class="text-warning fw-bold">24/7</h1>
+
+<p>Technical Support</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===== PART 4 STARTS BELOW ===== -->
+ <!--=========================
+        FOOTER
+==========================-->
+
+<footer id="contact" class="bg-dark text-light pt-5 pb-3 mt-5">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-lg-4">
+
+<h3 class="fw-bold mb-3">
+
+<i class="bi bi-buildings-fill"></i>
+
+Enterprise Management System
+
+</h3>
+
+<p>
+
+Enterprise Management System is designed to simplify business operations by providing centralized management for employees, customers, suppliers, inventory, reports and system administration.
+
+</p>
+
+</div>
+
+<div class="col-lg-2">
+
+<h5>Quick Links</h5>
+
+<ul class="list-unstyled">
+
+<li><a href="#" class="text-light text-decoration-none">Dashboard</a></li>
+
+<li><a href="#modules" class="text-light text-decoration-none">Modules</a></li>
+
+<li><a href="#about" class="text-light text-decoration-none">About</a></li>
+
+<li><a href="#reports" class="text-light text-decoration-none">Reports</a></li>
+
+</ul>
+
+</div>
+
+<div class="col-lg-3">
+
+<h5>Modules</h5>
+
+<ul class="list-unstyled">
+
+<li>Employee Management</li>
+
+<li>Customer Management</li>
+
+<li>Supplier Management</li>
+
+<li>Product Management</li>
+
+<li>Reports & Analytics</li>
+
+<li>Settings</li>
+
+</ul>
+
+</div>
+
+<div class="col-lg-3">
+
+<h5>Contact Us</h5>
+
+<p>
+
+<i class="bi bi-envelope-fill"></i>
+
+support@enterprise.com
+
+</p>
+
+<p>
+
+<i class="bi bi-telephone-fill"></i>
+
++91 9876543210
+
+</p>
+
+<p>
+
+<i class="bi bi-geo-alt-fill"></i>
+
+Coimbatore, Tamil Nadu
+
+</p>
+
+<div class="fs-3">
+
+<i class="bi bi-facebook me-3"></i>
+
+<i class="bi bi-instagram me-3"></i>
+
+<i class="bi bi-twitter-x me-3"></i>
+
+<i class="bi bi-linkedin"></i>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+
+
+</div>
+
+</footer>
+
+<!--=========================
+      EXTRA CSS
+==========================-->
+
+<style>
+
+.module-card{
+
+transition:.4s;
+border:none;
+border-radius:18px;
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+}
+
+.module-card:hover{
+
+transform:translateY(-10px);
+box-shadow:0 18px 35px rgba(79,70,229,.25);
+
+}
+
+.module-card button{
+
+border-radius:30px;
+
+}
+
+.list-group-item{
+
+padding:18px;
+
+}
+
+footer i{
+
+color:#ffd43b;
+
+}
+
+footer a:hover{
+
+color:#ffc107 !important;
+
+}
+
+.card{
+
+border-radius:18px;
+
+}
+
+</style>
+
+<!--=========================
+BOOTSTRAP
+==========================-->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!--=========================
+JAVASCRIPT
+==========================-->
+
+<script>
+
+//=========================
+// Live Date & Time
+//=========================
+
+function updateClock(){
+
+const now = new Date();
+
+document.getElementById("clock").innerHTML =
+now.toLocaleTimeString();
+
+document.getElementById("date").innerHTML =
+now.toDateString();
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+//=========================
+// Module Navigation
+//=========================
+
+function openModule(page){
+
+// Redirect
+
+window.location.href = page;
+
+// OR use this while pages are not created
+
+// alert(page + " Module Coming Soon");
+
+}
+
+//=========================
+// Welcome Alert
+//=========================
+
+window.onload=function(){
+
+setTimeout(function(){
+
+console.log("Welcome Administrator");
+
+},500);
+
+}
+
+//=========================
+// Smooth Scroll
+//=========================
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+
+anchor.addEventListener("click",function(e){
+
+e.preventDefault();
+
+document.querySelector(this.getAttribute("href")).scrollIntoView({
+
+behavior:"smooth"
+
+});
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

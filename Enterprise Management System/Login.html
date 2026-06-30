@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Portal Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#75c0f3,#151516);
+}
+
+.card{
+    width:380px;
+    background:#bceef7f7;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,.3);
+    text-align:center;
+}
+
+.logo{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.logo-img{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+    
+    background:white;
+}
+
+h1{
+    color:#000000;
+    margin-bottom:5px;
+}
+
+p{
+    color:#666;
+    margin-bottom:25px;
+}
+
+.input-box{
+    margin-bottom:18px;
+    text-align:left;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+}
+
+.input-box input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.input-box input:focus{
+    outline:none;
+    border-color:#f4f4f7;
+}
+
+.password{
+    display:flex;
+}
+
+.password input{
+    border-radius:8px 0 0 8px;
+}
+
+.password button{
+    width:80px;
+    border:none;
+    background:#bce1fa;
+    color:rgb(1, 1, 1);
+    cursor:pointer;
+    border-radius:0 8px 8px 0;
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.options a{
+    text-decoration:none;
+    color:#4f46e5;
+}
+
+.login-btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:8px;
+    background:#044ca4;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.login-btn:hover{
+    background:#10b978;
+}
+
+.counter{
+    margin-top:20px;
+    font-weight:bold;
+    color:#444;
+}
+
+.signup{
+    margin-top:15px;
+    font-size:14px;
+}
+
+.signup a{
+    text-decoration:none;
+    color:#4f46e5;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <div class="logo mb-3">
+    <img src="./company logo.png" alt="Company Logo" class="logo-img">
+    </div>
+
+    <h1 style="font-size:large;">Enterprise Management</h1>
+
+    <p>Login to your account</p>
+
+    <div class="input-box">
+        <label>Username</label>
+        <input type="email" id="email" placeholder="Username">
+    </div>
+
+    <div class="input-box">
+        <label>Password</label>
+
+        <div class="password">
+            <input type="password" id="password" placeholder="Enter Password">
+            <button onclick="showPassword()">Show</button>
+        </div>
+
+    </div>
+
+    <div class="options">
+        <label><input type="checkbox"> Remember</label>
+        <a href="./forget.html">Forgot?</a>
+    </div>
+
+    <button class="login-btn" onclick="login()">Login</button>
+
+
+    <div class="signup">
+        Don't have an account?
+        <a href="./Signup.html">Sign Up</a>
+    </div>
+
+</div>
+
+<script>
+
+
+let visible=false;
+
+function showPassword(){
+
+    const password=document.getElementById("password");
+    const button=document.querySelector(".password button");
+
+    if(visible){
+        password.type="password";
+        button.innerHTML="Show";
+        visible=false;
+    }
+    else{
+        password.type="text";
+        button.innerHTML="Hide";
+        visible=true;
+    }
+
+}
+
+function login(){
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if(email === "" || password === ""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    alert("Login Successful!");
+
+    
+    window.location.href = "Dashboard.html";
+
+}
+
+</script>
+
+</body>
+</html>
